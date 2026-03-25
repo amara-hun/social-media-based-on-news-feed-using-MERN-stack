@@ -5,8 +5,8 @@ const cors = require('cors');
 const cookieParser = require('cookie-parser');
 const SocketServer = require('./socketServer');
 const corsOptions = {
-  Credential: 'true',
-  
+  origin: 'http://localhost:3000',
+  credentials: true,
 };
 
 
@@ -20,7 +20,12 @@ app.use(cookieParser())
 
 //#region // !Socket
 const http = require('http').createServer(app);
-const io = require('socket.io')(http);
+const io = require('socket.io')(http, {
+  cors: {
+    origin: "http://localhost:3000",
+    credentials: true
+  }
+});
 
 
 

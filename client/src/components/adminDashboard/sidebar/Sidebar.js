@@ -7,6 +7,7 @@ import Main from "../main/Main";
 import AdminManagement from "../adminManagement/AdminManagement";
 import Spam from "../spamManagement/Spam";
 import UsersManagement from "../usersManagement/UsersManagement";
+import AuditLogs from "../auditLogs/AuditLogs";
 
 
 const Sidebar = () => {
@@ -20,52 +21,61 @@ const Sidebar = () => {
       {adminMenu === 2 && <AdminManagement />}
       {adminMenu === 3 && <Spam />}
       {adminMenu === 4 && <UsersManagement />}
+      {adminMenu === 5 && <AuditLogs />}
 
       <div className="sidebar_responsive" id="sidebar">
         <div className="sidebar__title">
           <div className="sidebar__img">
-            <h1>Campus Connect</h1>
+            <h1>Social HUB</h1>
           </div>
           <i className="fa fa-times" id="sidebarIcon" aria-hidden="true"></i>
         </div>
 
         <div className="sidebar__menu">
-          <div
+          <button
+            type="button"
             className={`sidebar__link ${adminMenu === 1 && "active_menu_link"}`}
             onClick={() => setAdminMenu(1)}
           >
             <i className="fa fa-th"></i>
-            <a href="#">Dashboard</a>
-          </div>
+            <span>Dashboard</span>
+          </button>
           <h2>ADMIN CONTROL</h2>
-          <div
+          <button
+            type="button"
             className={`sidebar__link ${adminMenu === 2 && "active_menu_link"}`}
             onClick={() => setAdminMenu(2)}
           >
             <i className="fa fa-lock" aria-hidden="true"></i>
-            <a href="#">Admin Management</a>
-          </div>
-          <div
+            <span>Admin Management</span>
+          </button>
+          <button
+            type="button"
             className={`sidebar__link ${adminMenu === 3 && "active_menu_link"}`}
             onClick={() => setAdminMenu(3)}
           >
             <i className="fa fa-ban"></i>
-            <a href="#">Spams Management</a>
-          </div>
-          <div
+            <span>Spams Management</span>
+          </button>
+          <button
+            type="button"
             className={`sidebar__link ${adminMenu === 4 && "active_menu_link"}`}
             onClick={() => setAdminMenu(4)}
           >
             <i className="fa fa-wrench"></i>
-            <a href="#">Users Management</a>
-          </div>
-          <div className="sidebar__link">
+            <span>Users Management</span>
+          </button>
+          <button
+            type="button"
+            className={`sidebar__link ${adminMenu === 5 && "active_menu_link"}`}
+            onClick={() => setAdminMenu(5)}
+          >
             <i className="fa fa-archive"></i>
-            <a href="#">xyz</a>
-          </div>
-          <div className="sidebar__link">
+            <span>Audit Logs</span>
+          </button>
+          <div className="sidebar__link" aria-hidden="true">
             <i className="fa fa-handshake-o"></i>
-            <a href="#">xyz</a>
+            <span>Coming Soon</span>
           </div>
 
           <div className="sidebar__logout">

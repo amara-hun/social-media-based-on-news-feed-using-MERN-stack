@@ -1,6 +1,7 @@
 const Users = require("../models/userModel");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
+const { createAuditLog } = require("../utils/auditLogger");
 
 const authCtrl = {
   register: async (req, res) => {
@@ -131,6 +132,18 @@ const authCtrl = {
 
       await newUser.save();
 
+      await createAuditLog({
+        actor: req.user ? req.user._id : newUser._id,
+        action: "register_admin",
+        entityType: "user",
+        entityId: newUser._id,
+        details: {
+          username: newUser.username,
+          role: newUser.role,
+        },
+        req,
+      });
+
       res.json({ msg: "Admin Registered Successfully." });
     } catch (err) {
       return res.status(500).json({ msg: err.message });
@@ -163,6 +176,17 @@ const authCtrl = {
         path: "/api/refresh_token",
         sameSite: 'lax',
         maxAge: 30 * 24 * 60 * 60 * 1000, //validity of 30 days
+      });
+
+      await createAuditLog({
+        actor: user._id,
+        action: "admin_login",
+        entityType: "user",
+        entityId: user._id,
+        details: {
+          username: user.username,
+        },
+        req,
       });
 
       res.json({

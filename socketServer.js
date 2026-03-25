@@ -118,6 +118,43 @@ const SocketServer = (socket) => {
     user && socket.to(`${user.socketId}`).emit("addMessageToClient", msg);
   });
 
+  socket.on("messageReaction", ({ recipients, message }) => {
+    const clients = users.filter((user) => recipients.includes(user.id));
+    clients.forEach((client) => {
+      socket.to(`${client.socketId}`).emit("messageUpdatedToClient", message);
+    });
+  });
+
+  socket.on("messageSeen", ({ senderId, message }) => {
+    const user = users.find((item) => item.id === senderId);
+    user && socket.to(`${user.socketId}`).emit("messageUpdatedToClient", message);
+  });
+
+  socket.on("messageUnsent", ({ recipients, message }) => {
+    const clients = users.filter((user) => recipients.includes(user.id));
+    clients.forEach((client) => {
+      socket.to(`${client.socketId}`).emit("messageUpdatedToClient", message);
+    });
+  });
+
+  socket.on("typingMessage", ({ recipient, sender }) => {
+    const user = users.find((item) => item.id === recipient);
+    user &&
+      socket.to(`${user.socketId}`).emit("typingToClient", {
+        recipient,
+        sender,
+      });
+  });
+
+  socket.on("stopTypingMessage", ({ recipient, sender }) => {
+    const user = users.find((item) => item.id === recipient);
+    user &&
+      socket.to(`${user.socketId}`).emit("stopTypingToClient", {
+        recipient,
+        sender,
+      });
+  });
+
   //#endregion
 }
 

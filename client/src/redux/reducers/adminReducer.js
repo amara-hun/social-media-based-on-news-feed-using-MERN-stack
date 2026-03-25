@@ -8,7 +8,8 @@ const initialState = {
     total_likes: 0,
     total_active_users: 0,
     total_spam_posts: 0,
-    spam_posts : []
+    spam_posts : [],
+    audit_logs: []
 };
 
 const authReducer = (state = initialState, action) => {
@@ -64,6 +65,12 @@ const authReducer = (state = initialState, action) => {
       return {
         ...state,
         spam_posts: DeleteData(state.spam_posts, action.payload._id),
+      };
+
+    case ADMIN_TYPES.GET_AUDIT_LOGS:
+      return {
+        ...state,
+        audit_logs: action.payload,
       };
 
     default:

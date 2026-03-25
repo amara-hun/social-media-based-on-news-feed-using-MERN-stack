@@ -41,6 +41,11 @@
     transform: translateY(3px);
 }
 
+.posts .card_header .card_name a{
+    text-decoration: none !important;
+    color: inherit;
+}
+
 .posts .card_header .dropdown-menu{
     position: absolute;
     left: inherit !important;

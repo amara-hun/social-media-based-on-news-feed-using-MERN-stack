@@ -62,6 +62,7 @@
     justify-content: space-between;
     padding: 0 10px;
     border-top: 1px solid #ddd;
+    gap: 10px;
 }
 
 .chat_input input{
@@ -170,9 +171,157 @@
     margin-bottom: 5px;
 }
 
+.chat_bubble{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 380px;
+}
+
+.chat_bubble_owner{
+    align-items: flex-end;
+}
+
+.chat_bubble_other{
+    align-items: flex-start;
+}
+
+.chat_bubble_unsent{
+    opacity: 0.7;
+    font-style: italic;
+}
+
+.chat_unsent_label{
+    padding: 8px 12px;
+    border: 1px dashed #bbb;
+    border-radius: 12px;
+    background: #fafafa;
+}
+
+.chat_bubble_actions{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.chat_actions{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.chat_action_btn,
+.chat_icon_btn{
+    border: 1px solid #ddd;
+    background: #fff;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
+.chat_reaction_picker{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.chat_reaction_summary{
+    font-size: 13px;
+}
+
+.chat_media_frame{
+    max-width: 380px;
+    max-height: 380px;
+}
+
+.chat_media_voice{
+    min-width: 280px;
+    max-width: 340px;
+    padding: 14px 16px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #ffffff 0%, #f2f6fb 100%);
+    border: 1px solid #dde6f0;
+    box-shadow: 0 10px 24px rgba(13, 38, 59, 0.08);
+}
+
+.you_message .chat_media_voice{
+    background: linear-gradient(135deg, #e7f0ff 0%, #d7e5ff 100%);
+    border-color: #c0d3ff;
+}
+
+.chat_audio_player{
+    width: 100%;
+    display: block;
+}
+
 .chat_time{
     font-size: 13px;
     color: #777;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.chat_seen_tag{
+    color: var(--c1);
+    font-weight: 600;
+}
+
+.chat_typing_status{
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.recording_status{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 112px;
+}
+
+.chat_mic_btn{
+    min-width: 52px;
+}
+
+.chat_mic_btn_live{
+    background: #ffefef;
+    border-color: #ff8d8d;
+    color: #d11f1f;
+    box-shadow: 0 0 0 4px rgba(255, 93, 93, 0.12);
+}
+
+.recording_status_live .recording_label{
+    color: #d11f1f;
+    font-weight: 700;
+}
+
+.recording_status_live::before{
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ff3b3b;
+    box-shadow: 0 0 0 0 rgba(255, 59, 59, 0.5);
+    animation: pulse-recording 1.2s infinite;
+}
+
+.recording_label{
+    font-size: 12px;
+    color: #666;
+    white-space: nowrap;
+}
+
+@keyframes pulse-recording{
+    0%{
+        box-shadow: 0 0 0 0 rgba(255, 59, 59, 0.5);
+    }
+    70%{
+        box-shadow: 0 0 0 10px rgba(255, 59, 59, 0);
+    }
+    100%{
+        box-shadow: 0 0 0 0 rgba(255, 59, 59, 0);
+    }
 }
 
 .you_message .chat_text{

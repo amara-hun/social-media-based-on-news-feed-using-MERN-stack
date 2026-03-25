@@ -1,5 +1,10 @@
 import { GLOBALTYPES } from "./globalTypes";
-import { postDataAPI, getDataAPI } from "../../utils/fetchData";
+import {
+  postDataAPI,
+  getDataAPI,
+  patchDataAPI,
+  deleteDataAPI,
+} from "../../utils/fetchData";
 
 
 export const MESSAGE_TYPES = {
@@ -7,6 +12,9 @@ export const MESSAGE_TYPES = {
   ADD_MESSAGE: "ADD_MESSAGE",
   GET_CONVERSATIONS: "GET_CONVERSATIONS",
   GET_MESSAGES: "GET_MESSAGES",
+  UPDATE_MESSAGE: "UPDATE_MESSAGE",
+  DELETE_MESSAGE_FOR_ME: "DELETE_MESSAGE_FOR_ME",
+  SET_TYPING: "SET_TYPING",
 };
 
 export const addUser = ({ user, message }) => async (dispatch) => {
@@ -16,12 +24,10 @@ export const addUser = ({ user, message }) => async (dispatch) => {
 };
 
 export const addMessage = ({ msg, auth, socket }) => async (dispatch) => {
-
-  dispatch({type: MESSAGE_TYPES.ADD_MESSAGE, payload: msg});
-  socket.emit('addMessage', msg);
-
   try {
-    await postDataAPI('message', msg, auth.token)
+    const res = await postDataAPI('message', msg, auth.token);
+    dispatch({ type: MESSAGE_TYPES.ADD_MESSAGE, payload: res.data.message });
+    socket.emit('addMessage', res.data.message);
   } catch (err) {
     dispatch({ type: GLOBALTYPES.ALERT, payload: {error: err.response.data.msg } });
   }
@@ -60,3 +66,71 @@ export const getMessages = ({ auth, id, page = 1 }) => async (dispatch) => {
     });
   }
 };
+
+export const reactMessage = ({ auth, message, emoji, socket }) => async (dispatch) => {
+  try {
+    const res = await patchDataAPI(`message/${message._id}/reaction`, { emoji }, auth.token);
+    dispatch({ type: MESSAGE_TYPES.UPDATE_MESSAGE, payload: res.data.message });
+    socket.emit("messageReaction", {
+      recipients: [message.sender, message.recipient],
+      message: res.data.message,
+    });
+  } catch (err) {
+    dispatch({
+      type: GLOBALTYPES.ALERT,
+      payload: { error: err.response.data.msg },
+    });
+  }
+};
+
+export const markMessageSeen = ({ auth, message, socket }) => async (dispatch) => {
+  try {
+    const res = await patchDataAPI(`message/${message._id}/seen`, {}, auth.token);
+    dispatch({ type: MESSAGE_TYPES.UPDATE_MESSAGE, payload: res.data.message });
+    socket.emit("messageSeen", {
+      senderId: message.sender,
+      message: res.data.message,
+    });
+  } catch (err) {
+    dispatch({
+      type: GLOBALTYPES.ALERT,
+      payload: { error: err.response.data.msg },
+    });
+  }
+};
+
+export const deleteMessageForMe = ({ auth, message }) => async (dispatch) => {
+  try {
+    const res = await patchDataAPI(`message/${message._id}/delete-for-me`, {}, auth.token);
+    dispatch({
+      type: MESSAGE_TYPES.DELETE_MESSAGE_FOR_ME,
+      payload: { messageId: res.data.messageId, userId: res.data.userId },
+    });
+  } catch (err) {
+    dispatch({
+      type: GLOBALTYPES.ALERT,
+      payload: { error: err.response.data.msg },
+    });
+  }
+};
+
+export const unsendMessage = ({ auth, message, socket }) => async (dispatch) => {
+  try {
+    const res = await deleteDataAPI(`message/${message._id}`, auth.token);
+    dispatch({ type: MESSAGE_TYPES.UPDATE_MESSAGE, payload: res.data.message });
+    socket.emit("messageUnsent", {
+      recipients: [message.sender, message.recipient],
+      message: res.data.message,
+    });
+  } catch (err) {
+    dispatch({
+      type: GLOBALTYPES.ALERT,
+      payload: { error: err.response.data.msg },
+    });
+  }
+};
+
+export const setTyping = (payload) => ({
+  type: MESSAGE_TYPES.SET_TYPING,
+  payload,
+});

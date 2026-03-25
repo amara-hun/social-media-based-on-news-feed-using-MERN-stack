@@ -21,6 +21,23 @@
 
 .header .logo h1{
     font-size: 2rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.navbar-light .navbar-brand, .header .navbar-brand {
+    color: rgb(207 4 105 / 68%) !important;
+}
+
+.header .logo{
+    text-decoration: none !important;
+}
+
+.header a{
+    text-decoration: none !important;
 }
 
 /* #endregion */ 

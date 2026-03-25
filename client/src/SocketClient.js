@@ -4,7 +4,7 @@ import { POST_TYPES } from "./redux/actions/postAction";
 import { ADMIN_TYPES } from "./redux/actions/adminAction";
 import { GLOBALTYPES } from "./redux/actions/globalTypes";
 import { NOTIFY_TYPES } from "./redux/actions/notifyAction";
-import { MESSAGE_TYPES } from "./redux/actions/messageAction";
+import { MESSAGE_TYPES, setTyping } from "./redux/actions/messageAction";
 
 import audioTone from './audio/pristine-609.mp3' 
 
@@ -105,7 +105,7 @@ const SocketClient = () => {
         msg.user.username + " " + msg.text,
         msg.user.avatar,
         msg.url,
-        "CAMPUS CONNECT"
+        "SOCIALHUB"
       );
     });
     return () => socket.off("createNotifyToClient");
@@ -125,7 +125,30 @@ const SocketClient = () => {
 
     });
     return () => socket.off("addMessageToClient");
-  }, []);
+  }, [socket, dispatch]);
+
+  useEffect(() => {
+    socket.on("messageUpdatedToClient", (msg) => {
+      dispatch({ type: MESSAGE_TYPES.UPDATE_MESSAGE, payload: msg });
+    });
+
+    return () => socket.off("messageUpdatedToClient");
+  }, [socket, dispatch]);
+
+  useEffect(() => {
+    socket.on("typingToClient", ({ sender }) => {
+      dispatch(setTyping({ sender, isTyping: true }));
+    });
+
+    socket.on("stopTypingToClient", ({ sender }) => {
+      dispatch(setTyping({ sender, isTyping: false }));
+    });
+
+    return () => {
+      socket.off("typingToClient");
+      socket.off("stopTypingToClient");
+    };
+  }, [socket, dispatch]);
 
   return (
     <>

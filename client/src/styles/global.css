@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&display=swap');
+
 :root{
   --pink: #fb839e;
   --violet: #783F8E;
@@ -53,7 +55,7 @@
     padding: 10px 25px;
     font-size: 16px;
     font-weight: 500;
-    color: var(--c1);
+    color: #dc5835;
     background-color: transparent;
     line-height: 1.5;
     cursor: pointer;

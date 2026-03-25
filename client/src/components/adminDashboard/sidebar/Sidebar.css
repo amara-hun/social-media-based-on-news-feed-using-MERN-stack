@@ -1,11 +1,17 @@
+.sidebar_responsive,
 #sidebar {
   background: #020509;
   grid-area: sidebar;
   overflow-y: auto;
-  padding: 20px;
+  padding: 24px 18px;
   -webkit-transition: all 0.5s;
   transition: all 0.5s;
   height: 100vh;
+  width: 100%;
+  max-width: 280px;
+  position: relative;
+  display: block;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .sidebar__title {
@@ -28,8 +34,9 @@
 }
 
 .sidebar__title > div > h1 {
-  font-size: 18px;
+  font-size: 24px;
   display: inline;
+  letter-spacing: 0.02em;
 }
 
 .sidebar__title > i {
@@ -39,42 +46,61 @@
 
 .sidebar__menu > h2 {
   color: #3ea175;
-  font-size: 16px;
-  margin-top: 15px;
-  margin-bottom: 5px;
+  font-size: 13px;
+  margin-top: 26px;
+  margin-bottom: 10px;
   padding: 0 10px;
   font-weight: 700;
+  letter-spacing: 0.08em;
 }
 
 .sidebar__link {
   color: #f3f4f6;
-  padding: 10px;
-  border-radius: 3px;
-  margin-bottom: 5px;
+  padding: 13px 12px;
+  border-radius: 12px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+button.sidebar__link {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  cursor: pointer;
 }
 
 .active_menu_link {
-  background: rgba(62, 161, 117, 0.3);
+  background: rgba(62, 161, 117, 0.2);
   color: #3ea175;
+  box-shadow: inset 0 0 0 1px rgba(62, 161, 117, 0.18);
 }
 
-.active_menu_link a {
-  color: #3ea175 !important;
+.sidebar__link:hover {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateX(2px);
 }
 
-.sidebar__link > a {
-  text-decoration: none;
+.sidebar__link > span {
   color: #a5aaad;
   font-weight: 700;
+}
+
+.active_menu_link > span {
+  color: #3ea175 !important;
 }
 
 .sidebar__link > i {
   margin-right: 10px;
   font-size: 18px;
+  width: 18px;
+  text-align: center;
 }
 
 .sidebar__logout {
-  margin-top: 20px;
+  margin-top: 28px;
   padding: 10px;
   color: #e65061;
 }
@@ -91,14 +117,8 @@
   font-size: 18px;
 }
 
-.sidebar_responsive {
-  display: inline !important;
-  z-index: 9999 !important;
-  left: 0 !important;
-  position: absolute;
-}
-
 @media only screen and (max-width: 978px) {
+  .sidebar_responsive,
   #sidebar {
     display: none;
   }

@@ -27,10 +27,10 @@ export const imageUpload = async (images) => {
         }
 
         
-        formData.append("upload_preset", "ADD VALUE HERE");
-        formData.append("cloud_name", "ADD VALUE HERE");
+        formData.append("upload_preset", "mern_social_media");
+        formData.append("cloud_name", "dujwh5nrt");
 
-        const res = await fetch("ADD CLOUDINARY IMAGE UPLOAD LINK HERE", {
+        const res = await fetch("https://api.cloudinary.com/v1_1/dujwh5nrt/image/upload", {
             method: "POST",
             body: formData
         })
@@ -41,4 +41,29 @@ export const imageUpload = async (images) => {
       
     }
     return imgArr;
+}
+
+export const mediaUpload = async (files) => {
+    let mediaArr = [];
+
+    for (const item of files) {
+        const formData = new FormData();
+        formData.append("file", item.camera ? item.camera : item);
+        formData.append("upload_preset", "mern_social_media");
+        formData.append("cloud_name", "dujwh5nrt");
+
+        const res = await fetch("https://api.cloudinary.com/v1_1/dujwh5nrt/auto/upload", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await res.json();
+        mediaArr.push({
+            public_id: data.public_id,
+            url: data.secure_url,
+            resource_type: data.resource_type
+        });
+    }
+
+    return mediaArr;
 }

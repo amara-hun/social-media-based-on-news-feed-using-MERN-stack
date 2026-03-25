@@ -67,7 +67,7 @@
     width: 100%;
     background: none;
     max-width: 400px;
-    color: var(--pink);
+    color: #f48383;
     border-radius: 4px;
     text-shadow: var(--outer-shadow);
     font-size: 2.2rem;

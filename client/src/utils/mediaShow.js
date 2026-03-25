@@ -20,3 +20,14 @@ export const videoShow = (src, theme) => {
     />
   );
 };
+
+export const audioShow = (src, theme) => {
+  return (
+    <audio
+      controls
+      src={src}
+      className="chat_audio_player"
+      style={{ filter: theme ? "invert(1)" : "invert(0)" }}
+    />
+  );
+};
