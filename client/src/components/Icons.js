@@ -1,14 +1,14 @@
 import React from "react";
 import "emoji-mart/css/emoji-mart.css";
 import { Picker } from "emoji-mart";
-const Icons = ({ setContent, content, theme }) => {
+const Icons = ({ setContent, content, theme, disableThemeFilter = false }) => {
   return (
     <div
       className="nav-item dropdown"
       style={{
         opacity: "1",
         zIndex: "10",
-        filter: theme ? "invert(1)" : "invert(0)",
+        filter: theme && !disableThemeFilter ? "invert(1)" : "invert(0)",
       }}
     >
       <span

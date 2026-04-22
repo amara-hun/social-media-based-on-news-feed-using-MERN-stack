@@ -4,6 +4,8 @@ import { useSelector, useDispatch } from "react-redux";
 import UserCard from "../UserCard";
 import FollowBtn from "../FollowBtn";
 import LoadIcon from "../../images/loading.gif";
+import Status from "./Status";
+import NewsQuizWidget from "./NewsQuizWidget";
 
 import { getSuggestions } from "../../redux/actions/suggestionsAction";
 
@@ -16,8 +18,8 @@ const RightSideBar = () => {
 
     return (
       <div className="my-4">
-        <div className="inner-shadow" style={{ borderRadius: "5px" }}>
-          <UserCard user={auth.user} />
+        <div className="right_column_composer">
+          <Status compact />
         </div>
         <div className="d-flex justify-content-between align-items-center my-2">
           <h5
@@ -58,6 +60,10 @@ const RightSideBar = () => {
             ))}
           </div>
         )}
+
+        <div className="mt-4">
+          <NewsQuizWidget />
+        </div>
       </div>
     );
 }

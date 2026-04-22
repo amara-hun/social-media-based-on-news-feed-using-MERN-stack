@@ -20,7 +20,7 @@ const Comments = ({post}) => {
   }, [post.comments]);
 
     return (
-      <div className="comments">
+      <div className="comments post_comments">
         {showComments.map((comment, index) => (
           <CommentDisplay
             key={index}
@@ -32,8 +32,7 @@ const Comments = ({post}) => {
         {comments.length - next > 0 ? (
           <div
             onClick={() => setNext(next + 10)}
-            className="p-2 border-top"
-            style={{ cursor: "pointer", color: "crimson" }}
+            className="comment_toggle"
           >
             Load more...
           </div>
@@ -41,8 +40,7 @@ const Comments = ({post}) => {
           comments.length > 2 && (
             <div
               onClick={() => setNext(2)}
-              className="p-2 border-top"
-              style={{ cursor: "pointer", color: "crimson" }}
+              className="comment_toggle"
             >
               Hide...
             </div>

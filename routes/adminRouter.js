@@ -10,6 +10,9 @@ router.get("/get_total_spam_posts", auth, adminCtrl.getTotalSpamPosts);
 router.get("/get_spam_posts", auth, adminCtrl.getSpamPosts);
 router.delete("/delete_spam_posts/:id", auth, adminCtrl.deleteSpamPost);
 router.get("/audit_logs", auth, adminCtrl.getAuditLogs);
+router.get("/admin/users", auth, adminCtrl.getManagedUsers);
+router.patch("/admin/users/:id/role", auth, adminCtrl.updateManagedUserRole);
+router.delete("/admin/users/:id", auth, adminCtrl.deleteManagedUser);
 
 
 module.exports = router;

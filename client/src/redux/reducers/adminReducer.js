@@ -9,7 +9,8 @@ const initialState = {
     total_active_users: 0,
     total_spam_posts: 0,
     spam_posts : [],
-    audit_logs: []
+    audit_logs: [],
+    managed_users: []
 };
 
 const authReducer = (state = initialState, action) => {
@@ -71,6 +72,26 @@ const authReducer = (state = initialState, action) => {
       return {
         ...state,
         audit_logs: action.payload,
+      };
+
+    case ADMIN_TYPES.GET_MANAGED_USERS:
+      return {
+        ...state,
+        managed_users: action.payload,
+      };
+
+    case ADMIN_TYPES.UPDATE_MANAGED_USER:
+      return {
+        ...state,
+        managed_users: state.managed_users.map((user) =>
+          user._id === action.payload._id ? action.payload : user
+        ),
+      };
+
+    case ADMIN_TYPES.DELETE_MANAGED_USER:
+      return {
+        ...state,
+        managed_users: DeleteData(state.managed_users, action.payload),
       };
 
     default:

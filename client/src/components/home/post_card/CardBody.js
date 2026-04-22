@@ -1,17 +1,11 @@
 import React, { useState } from 'react'
 import Carousel from '../../Carousel';
 
-const CardBody = ({ post, theme }) => {
+const CardBody = ({ post }) => {
   const [readMore, setReadMore] = useState();
   return (
-    <div className="card_body">
-      <div
-        className="card_body-content"
-        style={{
-          filter: theme ? "invert(1)" : "invert(0)",
-          color: theme ? "white" : "#111",
-        }}
-      >
+    <div className="card_body post_feed_body">
+      <div className="card_body-content post_feed_content">
         <span>
           {post.content.length < 60
             ? post.content
@@ -26,7 +20,9 @@ const CardBody = ({ post, theme }) => {
         )}
       </div>
       {post.images.length > 0 && (
-        <Carousel images={post.images} id={post._id} />
+        <div className="post_feed_media">
+          <Carousel images={post.images} id={post._id} />
+        </div>
       )}
     </div>
   );

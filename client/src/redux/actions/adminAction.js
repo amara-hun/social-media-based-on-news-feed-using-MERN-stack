@@ -1,5 +1,5 @@
 import { GLOBALTYPES } from "./globalTypes";
-import { getDataAPI, deleteDataAPI } from "../../utils/fetchData";
+import { getDataAPI, deleteDataAPI, patchDataAPI } from "../../utils/fetchData";
 import { createNotify } from "./notifyAction";
 
 export const ADMIN_TYPES = {
@@ -11,6 +11,9 @@ export const ADMIN_TYPES = {
   GET_TOTAL_ACTIVE_USERS: "GET_TOTAL_ACTIVE_USERS",
   GET_SPAM_POSTS: "GET_SPAM_POSTS",
   GET_AUDIT_LOGS: "GET_AUDIT_LOGS",
+  GET_MANAGED_USERS: "GET_MANAGED_USERS",
+  UPDATE_MANAGED_USER: "UPDATE_MANAGED_USER",
+  DELETE_MANAGED_USER: "DELETE_MANAGED_USER",
   LOADING_ADMIN: "LOADING_ADMIN",
   DELETE_POST: "DELETE_POST",
 };
@@ -131,6 +134,42 @@ export const getAuditLogs = (token) => async (dispatch) => {
     dispatch({ type: ADMIN_TYPES.LOADING_ADMIN, payload: true });
     const res = await getDataAPI("audit_logs", token);
     dispatch({ type: ADMIN_TYPES.GET_AUDIT_LOGS, payload: res.data.logs });
+    dispatch({ type: ADMIN_TYPES.LOADING_ADMIN, payload: false });
+  } catch (err) {
+    handleAdminError(dispatch, err);
+  }
+};
+
+export const getManagedUsers = ({ token, search = "" }) => async (dispatch) => {
+  try {
+    dispatch({ type: ADMIN_TYPES.LOADING_ADMIN, payload: true });
+    const query = search ? `?search=${encodeURIComponent(search)}` : "";
+    const res = await getDataAPI(`admin/users${query}`, token);
+    dispatch({ type: ADMIN_TYPES.GET_MANAGED_USERS, payload: res.data.users });
+    dispatch({ type: ADMIN_TYPES.LOADING_ADMIN, payload: false });
+  } catch (err) {
+    handleAdminError(dispatch, err);
+  }
+};
+
+export const updateManagedUserRole = ({ token, userId, role }) => async (dispatch) => {
+  try {
+    dispatch({ type: ADMIN_TYPES.LOADING_ADMIN, payload: true });
+    const res = await patchDataAPI(`admin/users/${userId}/role`, { role }, token);
+    dispatch({ type: ADMIN_TYPES.UPDATE_MANAGED_USER, payload: res.data.user });
+    dispatch({ type: GLOBALTYPES.ALERT, payload: { success: res.data.msg } });
+    dispatch({ type: ADMIN_TYPES.LOADING_ADMIN, payload: false });
+  } catch (err) {
+    handleAdminError(dispatch, err);
+  }
+};
+
+export const deleteManagedUser = ({ token, userId }) => async (dispatch) => {
+  try {
+    dispatch({ type: ADMIN_TYPES.LOADING_ADMIN, payload: true });
+    const res = await deleteDataAPI(`admin/users/${userId}`, token);
+    dispatch({ type: ADMIN_TYPES.DELETE_MANAGED_USER, payload: userId });
+    dispatch({ type: GLOBALTYPES.ALERT, payload: { success: res.data.msg } });
     dispatch({ type: ADMIN_TYPES.LOADING_ADMIN, payload: false });
   } catch (err) {
     handleAdminError(dispatch, err);

@@ -43,11 +43,14 @@ app.use('/api', require('./routes/commentRouter'));
 app.use('/api', require('./routes/adminRouter'));
 app.use('/api', require('./routes/notifyRouter'));
 app.use('/api', require('./routes/messageRouter'));
+app.use('/api', require('./routes/newsRouter'));
 //#endregion
 
 
-const URI = process.env.MONGODB_URL;
+const URI = process.env.MONGODB_URL || 'mongodb://127.0.0.1:27017/mern_social_media';
+console.log('MongoDB URI (masked):', URI ? URI.replace(/\/\/[^@]*@/, '//***:***@') : 'undefined');
 mongoose.connect(URI, {
+
     useCreateIndex:true,
     useFindAndModify:false,
     useNewUrlParser:true,

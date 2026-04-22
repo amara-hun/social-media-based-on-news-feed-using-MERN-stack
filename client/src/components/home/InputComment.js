@@ -33,21 +33,21 @@ const InputComment = ({ children, post, onReply, setOnReply }) => {
   };
 
   return (
-    <form className="card-footer comment_input" onSubmit={handleSubmit}>
+    <form className="card-footer comment_input post_comment_input" onSubmit={handleSubmit}>
       {children}
       <input
         type="text"
-        placeholder="Add comments..."
+        placeholder="Add a comment..."
         value={content}
         onChange={(e) => setContent(e.target.value)}
-        style={{
-          filter: theme ? "invert(1)" : "invert(0)",
-          color: theme ? "white" : "#111",
-          background: theme ? "rgb(0,0,0,0.3)" : "",
-        }}
       />
-      <Icons setContent={setContent} content={content} theme={theme} />
-      <button type="submit" className="postBtn">
+      <Icons
+        setContent={setContent}
+        content={content}
+        theme={theme}
+        disableThemeFilter
+      />
+      <button type="submit" className="postBtn post_comment_submit">
         Post
       </button>
     </form>

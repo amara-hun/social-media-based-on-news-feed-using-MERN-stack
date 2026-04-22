@@ -2,8 +2,10 @@ const Posts = require("../models/postModel");
 const Users = require("../models/userModel");
 const Comments = require("../models/commentModel");
 const AuditLog = require("../models/auditLogModel");
+const Notify = require("../models/notifyModel");
+const Conversation = require("../models/conversationModel");
+const Message = require("../models/messageModel");
 const { createAuditLog } = require("../utils/auditLogger");
-const { post } = require("../routes/adminRouter");
 
 const ensureAdmin = (req, res) => {
   if (req.user.role !== "admin") {
@@ -124,6 +126,147 @@ const adminCtrl = {
         .populate("actor", "username avatar role");
 
       res.json({ logs });
+    } catch (err) {
+      return res.status(500).json({ msg: err.message });
+    }
+  },
+
+  getManagedUsers: async (req, res) => {
+    try {
+      if (!ensureAdmin(req, res)) return;
+
+      const search = String(req.query.search || "").trim();
+      const searchRegex = search ? new RegExp(search, "i") : null;
+      const query = searchRegex
+        ? {
+            $or: [
+              { username: searchRegex },
+              { fullname: searchRegex },
+              { email: searchRegex },
+            ],
+          }
+        : {};
+
+      const users = await Users.find(query)
+        .select("-password")
+        .sort("-createdAt");
+
+      res.json({ users });
+    } catch (err) {
+      return res.status(500).json({ msg: err.message });
+    }
+  },
+
+  updateManagedUserRole: async (req, res) => {
+    try {
+      if (!ensureAdmin(req, res)) return;
+
+      const { role } = req.body;
+      if (!["user", "admin"].includes(role)) {
+        return res.status(400).json({ msg: "Invalid role." });
+      }
+
+      if (String(req.user._id) === String(req.params.id)) {
+        return res.status(400).json({ msg: "You cannot change your own admin role." });
+      }
+
+      const user = await Users.findById(req.params.id).select("-password");
+      if (!user) {
+        return res.status(404).json({ msg: "User not found." });
+      }
+
+      user.role = role;
+      await user.save();
+
+      await createAuditLog({
+        actor: req.user._id,
+        action: role === "admin" ? "promote_user_to_admin" : "demote_admin_to_user",
+        entityType: "user",
+        entityId: user._id,
+        details: {
+          username: user.username,
+          updatedRole: role,
+        },
+        req,
+      });
+
+      res.json({ msg: "User role updated successfully.", user });
+    } catch (err) {
+      return res.status(500).json({ msg: err.message });
+    }
+  },
+
+  deleteManagedUser: async (req, res) => {
+    try {
+      if (!ensureAdmin(req, res)) return;
+
+      if (String(req.user._id) === String(req.params.id)) {
+        return res.status(400).json({ msg: "You cannot delete your own account." });
+      }
+
+      const user = await Users.findById(req.params.id).select("-password");
+      if (!user) {
+        return res.status(404).json({ msg: "User not found." });
+      }
+
+      const userPosts = await Posts.find({ user: user._id }).select("_id comments");
+      const userPostIds = userPosts.map((post) => post._id);
+      const userCommentIds = userPosts.flatMap((post) => post.comments);
+
+      await Comments.deleteMany({
+        $or: [{ user: user._id }, { postId: { $in: userPostIds } }, { _id: { $in: userCommentIds } }],
+      });
+
+      await Posts.deleteMany({ user: user._id });
+
+      await Posts.updateMany(
+        {},
+        {
+          $pull: {
+            likes: user._id,
+            reports: user._id,
+            comments: { $in: userCommentIds },
+          },
+        }
+      );
+
+      await Users.updateMany(
+        {},
+        {
+          $pull: {
+            followers: user._id,
+            following: user._id,
+          },
+        }
+      );
+
+      await Notify.deleteMany({
+        $or: [{ user: user._id }, { recipients: user._id }],
+      });
+
+      await Message.deleteMany({
+        $or: [{ sender: user._id }, { recipient: user._id }],
+      });
+
+      await Conversation.deleteMany({
+        recipients: user._id,
+      });
+
+      await Users.findByIdAndDelete(user._id);
+
+      await createAuditLog({
+        actor: req.user._id,
+        action: "delete_user",
+        entityType: "user",
+        entityId: user._id,
+        details: {
+          username: user.username,
+          role: user.role,
+        },
+        req,
+      });
+
+      res.json({ msg: "User deleted successfully.", userId: String(user._id) });
     } catch (err) {
       return res.status(500).json({ msg: err.message });
     }

@@ -9,7 +9,7 @@ import { likeComment, unLikeComment, updateComment } from '../../../redux/action
 import InputComment from "../InputComment";
 
 const CommentCard = ({ children, comment, post, commentId }) => {
-  const { auth, theme } = useSelector((state) => state);
+  const { auth } = useSelector((state) => state);
   const dispatch = useDispatch();
   const [content, setContent] = useState("");
   const [readMore, setReadMore] = useState(false);
@@ -69,20 +69,14 @@ const CommentCard = ({ children, comment, post, commentId }) => {
   };
 
   return (
-    <div className="comment_card mt-2" style={styleCard}>
-      <Link to={`/profile/${comment.user._id}`} className="d-flex text-dark">
+    <div className="comment_card post_comment_card mt-2" style={styleCard}>
+      <Link to={`/profile/${comment.user._id}`} className="d-flex post_comment_author">
         <Avatar src={comment.user.avatar} size="small-avatar" />
         <h6 className="mx-1">{comment.user.username}</h6>
       </Link>
 
-      <div className="comment_content">
-        <div
-          className="flex-fill"
-          style={{
-            filter: theme ? "invert(1)" : "invert(0)",
-            color: theme ? "white" : "#111",
-          }}
-        >
+      <div className="comment_content post_comment_content">
+        <div className="flex-fill post_comment_text_block">
           {onEdit ? (
             <textarea
               rows="5"
@@ -94,8 +88,7 @@ const CommentCard = ({ children, comment, post, commentId }) => {
               {comment.tag && comment.tag._id !== comment.user._id && (
                 <Link
                   to={`/profile/${comment.tag._id}`}
-                  style={{ textDecoration: "none" }}
-                  className="me-1"
+                  className="me-1 comment_reply_tag"
                 >
                   @{comment.tag.username}
                 </Link>
@@ -118,67 +111,46 @@ const CommentCard = ({ children, comment, post, commentId }) => {
             </div>
           )}
 
-          <div style={{ cursor: "pointer" }}>
-            <small className="text-muted" style={{ marginRight: "9px" }}>
+          <div className="comment_meta_actions">
+            <small className="text-muted comment_timestamp">
               {moment(comment.createdAt).fromNow()}
             </small>
 
-            <small
-              style={{ fontWeight: "bold", marginRight: "9px" }}
-              className="mr3"
-            >
+            <small className="comment_like_count">
               {comment.likes.length} likes
             </small>
             {onEdit ? (
               <>
-                <small
-                  onClick={handleUpdate}
-                  style={{ fontWeight: "bold", marginRight: "9px" }}
-                  className="mr3"
-                >
+                <small onClick={handleUpdate} className="comment_meta_action">
                   update
                 </small>
-                <small
-                  onClick={() => setOnEdit(false)}
-                  style={{ fontWeight: "bold", marginRight: "9px" }}
-                  className="mr3"
-                >
+                <small onClick={() => setOnEdit(false)} className="comment_meta_action">
                   cancel
                 </small>
               </>
             ) : (
-              <small
-                style={{ fontWeight: "bold", marginRight: "9px" }}
-                className="mr3"
-                onClick={handleReply}
-              >
+              <small className="comment_meta_action" onClick={handleReply}>
                 {onReply ? "cancel" : "reply"}
               </small>
             )}
           </div>
         </div>
 
-        <div
-          className="d-flex align-items-center "
-          style={{ cursor: "pointer" }}
-        >
+        <div className="d-flex align-items-center comment_card_actions">
           <CommentMenu post={post} comment={comment} setOnEdit={setOnEdit} />
 
           <LikeButton
             isLike={isLike}
             handleLike={handleLike}
             handleUnLike={handleUnLike}
+            disableThemeFilter
           />
         </div>
       </div>
 
       {onReply && (
         <InputComment post={post} onReply={onReply} setOnReply={setOnReply}>
-          <Link
-            style={{ textDecoration: "none" }}
-            className="mr-1"
-            to={`/profile/${onReply.user._id}`}
-          >
+          <Link className="mr-1 comment_reply_prefix" to={`/profile/${onReply.user._id}`}>
             @{onReply.user.username}
           </Link>
         </InputComment>

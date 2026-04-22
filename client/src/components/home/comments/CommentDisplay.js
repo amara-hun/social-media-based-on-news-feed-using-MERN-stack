@@ -10,7 +10,7 @@ const CommentDisplay = ({ comment, post, replyCm }) => {
   }, [replyCm, next]);
 
   return (
-    <div className="comment_display">
+    <div className="comment_display post_comment_display">
       <CommentCard post={post} comment={comment} commentId={comment._id}>
         <div className="ps-4">
           {showRep.map(
@@ -28,7 +28,7 @@ const CommentDisplay = ({ comment, post, replyCm }) => {
           {replyCm.length - next > 0 ? (
             <div
               onClick={() => setNext(next + 10)}
-              style={{ cursor: "pointer", color: "crimson" }}
+              className="comment_toggle comment_reply_toggle"
             >
               Load more...
             </div>
@@ -36,7 +36,7 @@ const CommentDisplay = ({ comment, post, replyCm }) => {
             replyCm.length > 1 && (
               <div
                 onClick={() => setNext(1)}
-                style={{ cursor: "pointer", color: "crimson" }}
+                className="comment_toggle comment_reply_toggle"
               >
                 Hide...
               </div>

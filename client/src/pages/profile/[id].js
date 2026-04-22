@@ -6,13 +6,14 @@ import { useSelector, useDispatch } from "react-redux";
 import LoadIcon  from "../../images/loading.gif";
 import { getProfileUsers } from "../../redux/actions/profileAction";
 import Saved from '../../components/profile/Saved';
+import NewsSources from '../../components/profile/NewsSources';
 
 const Profile = () => {
   const { profile, auth } = useSelector(state => state);
   const dispatch = useDispatch();
 
   const { id } = useParams();
-  const [saveTab, setSaveTab] = useState(false);
+  const [activeTab, setActiveTab] = useState("posts");
 
   useEffect(() => {
     if(profile.ids.every(item => item !== id )){
@@ -28,16 +29,22 @@ const Profile = () => {
         {auth.user._id === id && (
           <div className="profile_tab">
             <button
-              className={saveTab ? "" : "active"}
-              onClick={() => setSaveTab(false)}
+              className={activeTab === "posts" ? "active" : ""}
+              onClick={() => setActiveTab("posts")}
             >
               posts
             </button>
             <button
-              className={saveTab ? "active" : ""}
-              onClick={() => setSaveTab(true)}
+              className={activeTab === "saved" ? "active" : ""}
+              onClick={() => setActiveTab("saved")}
             >
               saved
+            </button>
+            <button
+              className={activeTab === "news_sources" ? "active" : ""}
+              onClick={() => setActiveTab("news_sources")}
+            >
+              sources
             </button>
           </div>
         )}
@@ -47,9 +54,11 @@ const Profile = () => {
         ) : (
           <>
             {
-              saveTab
-              ? <Saved auth={auth} dispatch={dispatch}  />
-              : <Posts auth={auth} profile={profile} dispatch={dispatch} id={id} />
+              activeTab === "saved"
+                ? <Saved auth={auth} dispatch={dispatch} />
+                : activeTab === "news_sources"
+                ? <NewsSources auth={auth} dispatch={dispatch} />
+                : <Posts auth={auth} profile={profile} dispatch={dispatch} id={id} />
             }
           </>
         )}

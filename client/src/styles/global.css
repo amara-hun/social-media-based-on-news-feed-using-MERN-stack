@@ -7,6 +7,10 @@
   --c1: #FD2F24; 
   --c2: #FF6F01; 
   --c3: #FED800; 
+  --motion-fast: 180ms;
+  --motion-medium: 320ms;
+  --motion-slow: 560ms;
+  --motion-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --background-1:linear-gradient(to right, #ffc3a0, #FFAFBD);
   --background-2:linear-gradient(to right, #a770ef, #cf8bf3, #fdb99b);
   --background-3:linear-gradient(to right, #fffc00, #ffffff);;
@@ -99,6 +103,10 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+html{
+  scroll-behavior: smooth;
+}
+
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
@@ -113,9 +121,12 @@ code {
 }
 
 .App{
+  position: relative;
   width: 100%;
   min-height: 100vh;
   background: #eff0f4;
+  overflow-x: hidden;
+  animation: appFadeIn var(--motion-slow) var(--motion-spring);
   /* background: #F1F1F1; */
   /* background: var(--background-3);  */
 
@@ -127,6 +138,95 @@ code {
   width: 100%;
   margin: auto;
   height: 100%;
+}
+
+a,
+button,
+input,
+textarea,
+select,
+.btn-1,
+.card,
+.dropdown-menu,
+.post_thumb_display,
+.share_modal-container,
+.status_modal form{
+  transition:
+    transform var(--motion-fast) ease,
+    box-shadow var(--motion-medium) ease,
+    background-color var(--motion-medium) ease,
+    border-color var(--motion-medium) ease,
+    color var(--motion-fast) ease,
+    opacity var(--motion-fast) ease;
+}
+
+.header{
+  animation: headerSlide var(--motion-slow) var(--motion-spring) both;
+}
+
+.home,
+.wrap_page > *,
+.auth_page form,
+.right_column_composer,
+.suggestions > div,
+.news_feed_section,
+.news_feed_list > *,
+.posts .post_feed_card,
+.post_thumb_display,
+.share_modal .share_modal-container,
+.status_modal form,
+.edit_profile form,
+.follow_box{
+  animation: surfaceRise var(--motion-slow) var(--motion-spring) both;
+}
+
+.news_feed_list > *:nth-child(2),
+.posts .post_feed_card:nth-child(2),
+.suggestions > div:nth-child(2){
+  animation-delay: 50ms;
+}
+
+.news_feed_list > *:nth-child(3),
+.posts .post_feed_card:nth-child(3),
+.suggestions > div:nth-child(3){
+  animation-delay: 100ms;
+}
+
+.news_feed_list > *:nth-child(4),
+.posts .post_feed_card:nth-child(4),
+.suggestions > div:nth-child(4){
+  animation-delay: 150ms;
+}
+
+@keyframes appFadeIn{
+  from{
+    opacity: 0;
+  }
+  to{
+    opacity: 1;
+  }
+}
+
+@keyframes headerSlide{
+  from{
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes surfaceRise{
+  from{
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+  }
+  to{
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 img{
@@ -180,6 +280,19 @@ img{
   width: 100%;
   height: 100vh;
   overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after{
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 

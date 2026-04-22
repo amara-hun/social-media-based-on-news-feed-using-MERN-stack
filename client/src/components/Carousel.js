@@ -1,8 +1,6 @@
 import React from "react";
-import { useSelector } from "react-redux";
 
 const Carousel = ({ images, id }) => {
-  const { theme } = useSelector(state => state);
     const isActive = index => {
         if(index === 0) return "active";
     }
@@ -26,14 +24,12 @@ const Carousel = ({ images, id }) => {
             {img.url.match(/video/i) ? (
               <video
                 controls
-                style={{ filter: theme ? "invert(1)" : "invert(0)" }}
                 src={img.url}
                 className="d-block w-100"
                 alt={img.url}
               />
             ) : (
               <img
-                style={{ filter: theme ? "invert(1)" : "invert(0)" }}
                 src={img.url}
                 className="d-block w-100"
                 alt={img.url}

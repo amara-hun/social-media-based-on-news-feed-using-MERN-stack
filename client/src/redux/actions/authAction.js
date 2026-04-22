@@ -6,6 +6,9 @@ export const TYPES = {
   AUTH: "AUTH",
 };
 
+const getErrorMessage = (err) =>
+  err?.response?.data?.msg || err?.message || "Something went wrong.";
+
 export const login = (data) => async (dispatch) => {
   try {
     dispatch({ type: GLOBALTYPES.ALERT, payload: { loading: true } });
@@ -26,7 +29,7 @@ export const login = (data) => async (dispatch) => {
   } catch (err) {
     dispatch({
       type: GLOBALTYPES.ALERT,
-      payload: { error: err.response.data.msg },
+      payload: { error: getErrorMessage(err) },
     });
   }
 };
@@ -71,7 +74,7 @@ export const changePassword = ({oldPassword, newPassword, cnfNewPassword, auth})
   } catch (err) {
     dispatch({
       type: GLOBALTYPES.ALERT,
-      payload: { error: err.response.data.msg },
+      payload: { error: getErrorMessage(err) },
     });
   }
 };
@@ -96,7 +99,7 @@ export const adminLogin = (data) => async (dispatch) => {
   } catch (err) {
     dispatch({
       type: GLOBALTYPES.ALERT,
-      payload: { error: err.response.data.msg },
+      payload: { error: getErrorMessage(err) },
     });
   }
 };
@@ -119,9 +122,18 @@ export const refreshToken = () => async (dispatch) => {
 
       dispatch({ type: GLOBALTYPES.ALERT, payload: {} });
     } catch (err) {
+      localStorage.removeItem("firstLogin");
+      dispatch({
+        type: GLOBALTYPES.AUTH,
+        payload: {},
+      });
+      dispatch({
+        type: GLOBALTYPES.USER_TYPE,
+        payload: "user",
+      });
       dispatch({
         type: GLOBALTYPES.ALERT,
-        payload: { error: err.response.data.msg },
+        payload: { error: getErrorMessage(err) },
       });
     }
   }
@@ -153,7 +165,7 @@ export const register = (data) => async (dispatch) => {
   } catch (err) {
     dispatch({
       type: GLOBALTYPES.ALERT,
-      payload: { error: err.response.data.msg },
+      payload: { error: getErrorMessage(err) },
     });
   }
 };
@@ -173,7 +185,7 @@ export const registerAdmin = (data) => async (dispatch) => {
   } catch (err) {
     dispatch({
       type: GLOBALTYPES.ALERT,
-      payload: { error: err.response.data.msg },
+      payload: { error: getErrorMessage(err) },
     });
   }
 };
@@ -187,7 +199,7 @@ export const logout = () => async (dispatch) => {
   } catch (err) {
     dispatch({
       type: GLOBALTYPES.ALERT,
-      payload: { error: err.response.data.msg },
+      payload: { error: getErrorMessage(err) },
     });
   }
 };

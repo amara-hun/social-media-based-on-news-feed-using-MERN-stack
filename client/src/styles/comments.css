@@ -82,6 +82,212 @@
 /* #endregion */
 
 
+/* #region Post feed comments */
+.post_comments{
+    margin-top: 10px;
+    padding: 12px 22px 0;
+    border-top: 1px solid rgba(229, 237, 247, 1);
+}
+
+.post_comment_display{
+    padding: 0;
+}
+
+.post_comment_card{
+    margin-top: 14px !important;
+}
+
+.post_comment_author{
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    text-decoration: none;
+    color: #1f3147 !important;
+}
+
+.post_comment_author h6{
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.post_comment_content{
+    padding: 14px 16px !important;
+    border-radius: 18px !important;
+    border-top-left-radius: 6px !important;
+    border: 1px solid rgba(221, 231, 243, 0.95);
+    background: linear-gradient(180deg, rgba(248,250,255,0.96) 0%, rgba(239,245,255,0.92) 100%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    gap: 12px;
+}
+
+.post_comment_text_block{
+    color: #31465c;
+    line-height: 1.65;
+}
+
+.post_comment_content textarea{
+    color: inherit;
+    resize: vertical;
+    min-height: 88px;
+}
+
+.post_comment_content .readMore{
+    font-weight: 700;
+}
+
+.comment_meta_actions{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    align-items: center;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.comment_timestamp{
+    margin: 0 !important;
+}
+
+.comment_like_count,
+.comment_meta_action{
+    margin: 0 !important;
+    font-weight: 700;
+    color: #365878;
+}
+
+.comment_meta_action:hover{
+    color: #163f72;
+}
+
+.comment_card_actions{
+    gap: 8px;
+    cursor: pointer;
+}
+
+.comment_card_actions i,
+.comment_card_actions #moreLink{
+    color: #365878;
+}
+
+.comment_reply_tag,
+.comment_reply_prefix,
+.post_comment_input > a{
+    text-decoration: none;
+    color: #1d4ed8 !important;
+    font-weight: 700;
+}
+
+.comment_toggle{
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-top: 1px solid rgba(229, 237, 247, 1);
+    color: #d65345;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.comment_reply_toggle{
+    padding: 8px 0 0 4px;
+    border-top: none;
+}
+
+.post_comment_input{
+    margin: 12px 22px 18px;
+    padding: 8px 0 !important;
+    border: none !important;
+    border-top: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none;
+    gap: 10px;
+}
+
+.post_comment_input input{
+    background: rgba(238, 244, 251, 0.95);
+    color: #22364d;
+    border: 1px solid rgba(221, 231, 243, 0.95);
+    border-radius: 999px;
+    padding: 12px 16px;
+}
+
+.post_comment_input .post_comment_submit{
+    background: transparent;
+    color: #163f72;
+    font-weight: 700;
+    padding: 0 4px;
+}
+
+#theme:checked ~ .App .post_comments{
+    border-top-color: rgba(54, 66, 86, 0.85);
+}
+
+#theme:checked ~ .App .post_comment_author,
+#theme:checked ~ .App .post_comment_author h6,
+#theme:checked ~ .App .comment_reply_tag,
+#theme:checked ~ .App .comment_reply_prefix,
+#theme:checked ~ .App .post_comment_input > a,
+#theme:checked ~ .App .post_comment_input .post_comment_submit{
+    color: #FF6F01 !important;
+}
+
+#theme:checked ~ .App .post_comment_content,
+#theme:checked ~ .App .post_comment_input{
+    background: linear-gradient(180deg, rgba(8, 10, 14, 0.96) 0%, rgba(18, 22, 30, 0.96) 100%) !important;
+    border-color: rgba(54, 66, 86, 0.95) !important;
+    box-shadow:
+        inset 1px 1px 2px rgba(255, 255, 255, 0.05),
+        inset -2px -2px 4px rgba(0, 0, 0, 0.45),
+        0 12px 24px rgba(0, 0, 0, 0.18);
+}
+
+#theme:checked ~ .App .post_comment_input{
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+#theme:checked ~ .App .post_comment_text_block,
+#theme:checked ~ .App .comment_like_count{
+    color: #d8e1ea;
+}
+
+#theme:checked ~ .App .comment_timestamp{
+    color: #9eabb9 !important;
+}
+
+#theme:checked ~ .App .comment_meta_action,
+#theme:checked ~ .App .comment_toggle{
+    color: #FF6F01;
+}
+
+#theme:checked ~ .App .comment_card_actions i,
+#theme:checked ~ .App .comment_card_actions #moreLink{
+    color: #FF6F01 !important;
+}
+
+#theme:checked ~ .App .comment_meta_action:hover{
+    color: #ffb26b;
+}
+
+#theme:checked ~ .App .post_comment_input input,
+#theme:checked ~ .App .post_comment_content textarea{
+    background: rgba(255, 255, 255, 0.06);
+    color: #f5f7fb;
+}
+
+@media (max-width: 768px){
+    .post_comments{
+        padding: 14px 16px 0;
+    }
+
+    .post_comment_input{
+        margin: 14px 16px 18px;
+    }
+}
+/* #endregion */
+
+
 
 
 

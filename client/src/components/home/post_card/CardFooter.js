@@ -3,19 +3,16 @@ import { Link } from "react-router-dom";
 import LikeButton from '../../LikeButton';
 import { useSelector, useDispatch } from "react-redux";
 import { likePost, savePost, unLikePost, unSavePost } from "../../../redux/actions/postAction";
-import ShareModal from '../../ShareModal';
-// import { BASE_URL } from '../../../utils/config';
 
 
-const CardFooter = ({post}) => {
+const CardFooter = ({ post, onShare }) => {
   const [isLike, setIsLike] = useState(false);
   const [saved, setSaved] = useState(false);
   const [loadLike, setLoadLike] = useState(false);
   const [saveLoad, setSaveLoad] = useState(false);
-  const [isShare, setIsShare] = useState(false);
 
   const dispatch = useDispatch();
-  const { auth, theme, socket } = useSelector((state) => state);
+  const { auth, socket } = useSelector((state) => state);
 
   useEffect(() => {
     if (post.likes.find((like) => like._id === auth.user._id)) {
@@ -62,52 +59,61 @@ const CardFooter = ({post}) => {
     }, [post._id, auth.user.saved]);
 
     return (
-      <div className="card_footer">
-        <div className="card_icon_menu">
+      <div className="card_footer post_feed_footer">
+        <div className="card_icon_menu post_feed_action_bar">
           <div className="d-flex">
-            <LikeButton
-              isLike={isLike}
-              handleLike={handleLike}
-              handleUnLike={handleUnLike}
-            />
-            <Link to={`/post/${post._id}`} className="text-dark">
+            <span className="post_feed_icon_button" aria-label="Like post">
+              <LikeButton
+                isLike={isLike}
+                handleLike={handleLike}
+                handleUnLike={handleUnLike}
+                disableThemeFilter
+              />
+            </span>
+            <Link
+              to={`/post/${post._id}`}
+              className="post_feed_action_link"
+              aria-label="Open comments"
+            >
               <i className="far fa-comments" />
             </Link>
-            <i
-              className="fa fa-share"
-              alt="Send"
-              onClick={() => setIsShare(!isShare)}
-            />
+            <button
+              type="button"
+              className="post_feed_action_link"
+              aria-label="Share post"
+              onClick={onShare}
+            >
+              <i className="fa fa-share" />
+            </button>
           </div>
           {saved ? (
-            <i
-              className="fas text-info fa-bookmark"
+            <button
+              type="button"
+              className="post_feed_save_button is_saved"
+              aria-label="Unsave post"
               onClick={handleUnSavePost}
-            />
+            >
+              <i className="fas fa-bookmark" />
+            </button>
           ) : (
-            <i
-              className="far fa-bookmark"
+            <button
+              type="button"
+              className="post_feed_save_button"
+              aria-label="Save post"
               onClick={handleSavePost}
-            />
+            >
+              <i className="far fa-bookmark" />
+            </button>
           )}
         </div>
-        <div className="d-flex justify-content-start">
-          <h6 style={{ padding: "0 25px", cursor: "pointer" }}>
-            {post.likes.length} likes
+        <div className="post_feed_stats">
+          <h6 className="post_feed_stat">
+            <span>{post.likes.length}</span> likes
           </h6>
-          <h6 style={{ padding: "0 25px", cursor: "pointer" }}>
-            {post.comments.length} comments
+          <h6 className="post_feed_stat">
+            <span>{post.comments.length}</span> comments
           </h6>
         </div>
-
-        {isShare && (
-          <ShareModal
-            // url={`${BASE_URL}/post/${post._id}`}
-            url="http://google.com"
-            theme={theme}
-            setIsShare={setIsShare}
-          />
-        )}
       </div>
     );
 }
