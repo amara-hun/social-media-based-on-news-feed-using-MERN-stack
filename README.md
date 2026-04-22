@@ -1,0 +1,2 @@
+# social-media-based-on-news-feed-using-MERN-stack
+A full-stack social media application built with MERN stack (MongoDB, Express, React, Node.js).  Features include user authentication, news feed, posts, comments, messaging system, real-time  notifications, user profiles, follow system, and admin dashboard with audit logging.  Built with Socket.io for real-time updates and modern React components.
